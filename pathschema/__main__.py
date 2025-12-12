@@ -1,4 +1,5 @@
 import argparse
+from html import parser
 import json
 import sys
 from functools import partial
@@ -16,9 +17,10 @@ def parse_arguments():
 	parser.add_argument('schema', type=Path, help='Path to schema file')
 	parser.add_argument('directory', type=Path, help='Path to directory to validate')
 	parser.add_argument('-e', '--errors-only', action='store_true', default=False, help='Only show errors')
-	parser.add_argument('-j', '--json', action='count', default=False, help='Print results as JSON. If repeated, pretty-print results as JSON.')
-	parser.add_argument('-p', '--posix-paths', action='store_true', default=False, help='Format printed result paths as POSIX')
 	parser.add_argument('-q', '--quiet', action='count', default=0, help='Do not print results. If repeated, do not print schema errors either.')
+	group = parser.add_argument_group('format options')
+	group.add_argument('-j', '--json', action='count', default=False, help='Print results as JSON. If repeated, pretty-print results as JSON.')
+	group.add_argument('-p', '--posix-paths', action='store_true', default=False, help='Format printed result paths as POSIX')
 	return parser.parse_args()
 
 
