@@ -1,11 +1,13 @@
 import argparse
+import sys
+from functools import partial
 from pathlib import Path
+
 from colorama import Fore, Style
 
 from pathschema import validate
-from pathschema.models import ValidationResult
 from pathschema.exceptions import SchemaError
-
+from pathschema.models import ValidationResult
 
 
 def parse_arguments():
@@ -15,6 +17,8 @@ def parse_arguments():
 	parser.add_argument('--errors-only', action='store_true', default=False, help='Only show errors')
 	return parser.parse_args()
 
+
+printerr = partial(print, file=sys.stderr)
 
 
 def main(args):
@@ -27,8 +31,8 @@ def main(args):
 	try:
 		result = validate(args.directory, schema)
 	except SchemaError as e:
-		print('Error in schema definition')
-		print(str(e))
+		printerr('Error in schema definition')
+		printerr(str(e))
 		exit(1)
 
 	print_results(result, errors_only=args.errors_only)
