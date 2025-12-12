@@ -15,6 +15,7 @@ def parse_arguments():
 	parser.add_argument('schema', type=Path, help='Path to schema file')
 	parser.add_argument('directory', type=Path, help='Path to directory to validate')
 	parser.add_argument('--errors-only', action='store_true', default=False, help='Only show errors')
+	parser.add_argument('--quiet', '-q', action='count', default=0, help='Do not print results. If repeated, do not print schema errors either.')
 	return parser.parse_args()
 
 
@@ -31,11 +32,13 @@ def main(args):
 	try:
 		result = validate(args.directory, schema)
 	except SchemaError as e:
-		printerr('Error in schema definition')
-		printerr(str(e))
+		if args.quiet < 2:
+			printerr('Error in schema definition')
+			printerr(str(e))
 		exit(1)
 
-	print_results(result, errors_only=args.errors_only)
+	if args.quiet < 1:
+		print_results(result, errors_only=args.errors_only)
 
 	if(result.has_error()):
 		exit(1)
