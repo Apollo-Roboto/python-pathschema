@@ -35,15 +35,13 @@ def main(args):
 		if args.quiet < 2:
 			printerr('Error in schema definition')
 			printerr(str(e))
-		exit(1)
+		exit(-1)
 
 	if args.quiet < 1:
 		print_results(result, errors_only=args.errors_only)
 
-	if(result.has_error()):
-		exit(1)
-	else:
-		exit(0)
+	num_errors = sum(len(errors) for errors in result.errors_by_path.values())
+	exit(num_errors)
 
 
 
