@@ -25,7 +25,8 @@ def parse_arguments():
 printerr = partial(print, file=sys.stderr)
 
 
-def main(args):
+def main():
+	args = parse_arguments()
 
 	schema = ''
 	with open(args.schema, 'r') as f:
@@ -100,5 +101,4 @@ def print_results(results: ValidationResult, errors_only=False, as_posix=False):
 
 
 if __name__ == '__main__':
-	args = parse_arguments()
-	main(args)
+	main()
