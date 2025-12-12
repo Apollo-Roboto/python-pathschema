@@ -15,9 +15,9 @@ def parse_arguments():
 	parser = argparse.ArgumentParser(description="Validate a directory against a schema")
 	parser.add_argument('schema', type=Path, help='Path to schema file')
 	parser.add_argument('directory', type=Path, help='Path to directory to validate')
-	parser.add_argument('--errors-only', action='store_true', default=False, help='Only show errors')
-	parser.add_argument('--quiet', '-q', action='count', default=0, help='Do not print results. If repeated, do not print schema errors either.')
-	parser.add_argument('--json', '-j', action='count', default=False, help='Print results as JSON. If repeated, pretty-print results as JSON.')
+	parser.add_argument('-e', '--errors-only', action='store_true', default=False, help='Only show errors')
+	parser.add_argument('-j', '--json', action='count', default=False, help='Print results as JSON. If repeated, pretty-print results as JSON.')
+	parser.add_argument('-q', '--quiet', action='count', default=0, help='Do not print results. If repeated, do not print schema errors either.')
 	return parser.parse_args()
 
 
