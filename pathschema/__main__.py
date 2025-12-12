@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from functools import partial
 from pathlib import Path
@@ -16,6 +17,7 @@ def parse_arguments():
 	parser.add_argument('directory', type=Path, help='Path to directory to validate')
 	parser.add_argument('--errors-only', action='store_true', default=False, help='Only show errors')
 	parser.add_argument('--quiet', '-q', action='count', default=0, help='Do not print results. If repeated, do not print schema errors either.')
+	parser.add_argument('--json', '-j', action='count', default=False, help='Print results as JSON. If repeated, pretty-print results as JSON.')
 	return parser.parse_args()
 
 
@@ -38,11 +40,20 @@ def main(args):
 		exit(-1)
 
 	if args.quiet < 1:
-		print_results(result, errors_only=args.errors_only)
+		if args.json:
+			print_results_json(result, errors_only=args.errors_only, pretty=(args.json > 1))
+		else:
+			print_results(result, errors_only=args.errors_only)
 
 	num_errors = sum(len(errors) for errors in result.errors_by_path.values())
 	exit(num_errors)
 
+
+def print_results_json(results: ValidationResult, errors_only=False, pretty=False):
+	"""Prints the validation results to the console as JSON"""
+	data = {str(path): errors for (path, errors) in results.errors_by_path.items() if not errors_only or errors}
+	kwargs = {'indent': '\t', 'sort_keys': True} if pretty else {}
+	print(json.dumps(data, **kwargs))
 
 
 def print_results(results: ValidationResult, errors_only=False):
